@@ -1,0 +1,61 @@
+# BTC Signal Validator v2.0 配置文件
+# 包含预测参数、验证参数、学习参数和指标权重
+
+# 预测参数
+prediction:
+  intervals: [1h, 4h, 1d]
+  lookback_days: 90
+  lookback_klines: 100
+  min_confidence: 0.40
+
+# 验证参数
+validation:
+  min_samples: 30
+  holding_hours: 4
+  success_threshold:
+    STRONG_BUY: 0.03   # 3%
+    BUY: 0.015         # 1.5%
+    NEUTRAL: 0.005     # 0.5%
+    SELL: -0.015       # -1.5%
+    STRONG_SELL: -0.03 # -3%
+
+# 学习参数
+learning:
+  enabled: true
+  min_winrate_to_keep: 0.40
+  decay_factor: 0.95
+  learning_rate: 0.01
+  max_weight_change: 0.05
+  max_history: 1000
+
+# 指标权重 (可通过自我学习调整)
+weights:
+  trend_ma: 0.25         # 均线趋势权重
+  momentum_rsi: 0.20     # RSI动量权重
+  volatility_bb: 0.15     # 布林带波动权重
+  trend_macd: 0.20       # MACD趋势权重
+  volume: 0.10           # 成交量确认权重
+  support_resistance: 0.10  # 支撑阻力权重
+
+# 信号等级定义
+signal_levels:
+  STRONG_BUY:
+    threshold: 0.65
+    emoji: "🟢💚"
+    description: "强烈买入信号"
+  BUY:
+    threshold: 0.55
+    emoji: "🟢"
+    description: "买入信号"
+  NEUTRAL:
+    threshold: 0.45
+    emoji: "🟡"
+    description: "观望信号"
+  SELL:
+    threshold: 0.35
+    emoji: "🔴"
+    description: "卖出信号"
+  STRONG_SELL:
+    threshold: 0.00
+    emoji: "🔴💔"
+    description: "强烈卖出信号"

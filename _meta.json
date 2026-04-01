@@ -1,0 +1,9 @@
+{
+  "name": "btc-signal-validator",
+  "version": "1.0.0",
+  "description": "BTC technical indicator backtesting & self-learning signal validation",
+  "author": "ChingChing77",
+  "license": "MIT",
+  "homepage": "https://github.com/ChingChing77/openclaw-macmini",
+  "tags": ["bitcoin", "backtesting", "trading", "signals", "crypto"]
+}
